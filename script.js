@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ----- Scroll progress bar + back-to-top visibility -----
   var progressBar = document.getElementById('scrollProgress');
   var backToTop = document.getElementById('backToTop');
   function onScroll() {
@@ -32,8 +31,6 @@ document.addEventListener('DOMContentLoaded', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
-
-  // ----- Reveal-on-scroll -----
   var revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
