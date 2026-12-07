@@ -138,7 +138,6 @@
     a.addEventListener('click', function () { mainNav.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); });
   });
 
-  // ----- Scroll progress bar + back-to-top visibility -----
   var progressBar = document.getElementById('scrollProgress');
   var backToTop = document.getElementById('backToTop');
   function onScroll() {
@@ -155,7 +154,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ----- Reveal-on-scroll -----
   var revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -166,7 +164,6 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('[data-reveal]').forEach(function (el) { revealObserver.observe(el); });
 
-  // ----- Contact form: sends straight to the inbox; falls back to Gmail / the mail app -----
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
     var statusEl = document.getElementById('formStatus');
@@ -214,7 +211,7 @@
       var subject = 'Portfolio message from ' + name;
       var body = msg + '\n\n\u2014 ' + name + '\n' + email;
 
-      // Opened straight from a folder (file://) -> no server to post to, use the email fallback.
+     
       if (location.protocol !== 'http:' && location.protocol !== 'https:') {
         fallback(name, subject, body, 'Thanks, ' + name.split(' ')[0] + '!');
         return;
@@ -252,7 +249,7 @@
     });
   }
 
-  // ----- Email links: open Gmail compose on desktop, the mail app on phones -----
+
   var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
   function gmailUrl(to, subject, body) {
     return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) +
